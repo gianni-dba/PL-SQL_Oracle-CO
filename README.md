@@ -25,7 +25,7 @@ Il laboratorio approfondisce i pattern avanzati di elaborazione massiva per ridu
 | `00_setup_tabelle_ausiliarie.sql` | Creazione tabelle di staging e archivio storico | DDL, Primary Key composte, gestione vincoli |
 | `01_fatturato_per_negozio.sql` | Report performance vendite per punto vendita e calcolo media globale | `LEFT JOIN`, `BULK COLLECT`, `Nested Table` |
 | `02_classifica_prodotti_piu_venduti.sql` | Classifica prodotti più venduti con soglia dinamica ed etichetta margine | `PROCEDURE` locale, cursore parametrico, CTE, `DENSE_RANK` |
-| `03_clienti_vip_merge.sql` | Popolamento/aggiornamento storico clienti VIP | `SEQUENCE`, `BULK COLLECT LIMIT`, `FORALL MERGE` |
+| `03_clienti_vip_merge.sql` | Popolamento/aggiornamento storico clienti VIP | `BULK COLLECT LIMIT`, `FORALL MERGE` |
 | `04_riordino_prodotti_giacenze.sql` | Job notturno di riordino articoli sottoscorta per punto vendita | CTE, `CURSOR ... BULK COLLECT LIMIT`, `FORALL INSERT`, `SAVE EXCEPTIONS` |
 | `05_spostamento_ordini_cancellati.sql` | Storicizzazione e pulizia ordini annullati | `FOR UPDATE`, `FORALL DELETE ... RETURNING`, `FORALL INSERT` su tabelle `_ARCHIVE` |
 | `06_carrello_medio.sql` | Segmentazione clienti per *Average Order Value* (Platinum/Gold/Standard) | CTE, `BULK COLLECT`, `Associative Array`, iterazione `.FIRST`/`.NEXT` |
