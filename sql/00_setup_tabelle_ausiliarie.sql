@@ -5,6 +5,15 @@
  *              per gli script di riordino magazzino e archiviazione ordini.
  */
 
+CREATE TABLE co_clienti_vip (
+    id NUMBER GENERATED ALWAYS AS IDENTITY, 
+	customer_id NUMBER, 
+	full_name varchar2(255), 
+	totale_speso NUMBER, 
+	data_aggiornamento DATE DEFAULT sysdate,
+	CONSTRAINT pk_clientivip_id PRIMARY KEY(id) 
+);
+
 CREATE TABLE co_riordini_magazzino (
     store_id         NUMBER, 
     product_id       NUMBER, 
@@ -38,4 +47,5 @@ CREATE TABLE order_items_archive (
 DROP TABLE order_items_archive CASCADE CONSTRAINTS;
 DROP TABLE orders_archive CASCADE CONSTRAINTS;
 DROP TABLE co_riordini_magazzino CASCADE CONSTRAINTS;
+DROP TABLE co_clienti_vip CASCADE CONSTRAINTS;
 */
