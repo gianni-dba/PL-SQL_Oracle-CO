@@ -17,3 +17,17 @@ Il laboratorio approfondisce i pattern avanzati di elaborazione massiva per ridu
 1. **Schema di base**: Gli script operano sullo schema di esempio ufficiale [Oracle Sample Schema `CO` (Customer Orders)](https://github.com/oracle-samples/db-sample-schemas).
 2. **Tabelle ausiliarie**: Prima di eseguire gli script di archiviazione o riordino, lanciare lo script `00_setup_tabelle_ausiliarie.sql` per creare le tabelle di servizio (`CO_RIORDINI_MAGAZZINO`, `ORDERS_ARCHIVE`, `ORDER_ITEMS_ARCHIVE`).
 3. **Esecuzione**: Connettersi con l'utente `CO` (via SQL Developer, DBeaver o SQLcl), abilitare l'output a console (`SET SERVEROUTPUT ON;`) ed eseguire i singoli file `.sql`.
+
+## Elenco degli Script
+
+| File | Scenario Operativo | Tecniche Principali |
+| :--- | :--- | :--- |
+| `00_setup_tabelle_ausiliarie.sql` | Creazione tabelle di staging e archivio storico | DDL, Primary Key composte, gestione vincoli |
+| `01_fatturato_per_negozio.sql` | Report performance vendite per punto vendita e calcolo media globale | `LEFT JOIN`, `BULK COLLECT`, `Nested Table` |
+| `02_classifica_prodotti_piu_venduti.sql` | Classifica prodotti più venduti con soglia dinamica ed etichetta margine | `PROCEDURE` locale, cursore parametrico, CTE, `DENSE_RANK` |
+| `03_clienti_vip_merge.sql` | *(in preparazione)* - report storico clienti VIP 
+| `04_riordino_prodotti_giacenze.sql` | Job notturno di riordino articoli sottoscorta per punto vendita | CTE, `CURSOR ... BULK COLLECT LIMIT`, `FORALL INSERT`, `SAVE EXCEPTIONS` |
+| `05_spostamento_ordini_cancellati.sql` | Storicizzazione e pulizia ordini annullati | `FOR UPDATE`, `FORALL DELETE ... RETURNING`, `FORALL INSERT` su tabelle `_ARCHIVE` |
+| `06_carrello_medio.sql` | Segmentazione clienti per *Average Order Value* (Platinum/Gold/Standard) | CTE, `BULK COLLECT`, `Associative Array`, iterazione `.FIRST`/`.NEXT` |
+| `07_incoerenze_ordini.sql` | Audit logistico e riallineamento stati tra ordini e spedizioni | `FORALL UPDATE`, `SQL%BULK_ROWCOUNT`, lock `FOR UPDATE` |
+| `08_coppie_vendute.sql` | Analisi *Cross-Selling* dei prodotti acquistati insieme | Self-Join su `ORDER_ITEMS`, `RANK`, `BULK COLLECT` |
